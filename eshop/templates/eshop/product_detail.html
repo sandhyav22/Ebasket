@@ -1,0 +1,67 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+<div class="product-detail">
+  {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+  {% endif %}
+  <h2>{{ product.name }}</h2>
+  <p>₹{{ product.price }}</p>
+  <p>{{ product.description }}</p>
+ 
+<button class="add-to-cart-btn" data-product-id="{{ product.id }}">
+  🛒 Add to Cart
+</button>
+<a href="{% url 'eshop:checkout_single' product.id %}" class="btn buy-now">Buy Now</a>
+</div>
+<style>
+.btn {
+  display: inline-block;
+  background: #27ae60;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+.btn:hover {
+  background: #219150;
+}
+</style>
+{% endblock %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Select all Add to Cart buttons
+  const addButtons = document.querySelectorAll(".add-to-cart-btn");
+
+  addButtons.forEach(button => {
+    button.addEventListener("click", function() {
+      const productId = this.getAttribute("data-product-id");
+
+      fetch(`/add-to-cart/${productId}/`, {
+        method: "GET"
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Update cart count
+        updateCartCount();
+      })
+      .catch(error => console.error("Error adding to cart:", error));
+    });
+  });
+
+  function updateCartCount() {
+    fetch("/update-cart-count/")
+      .then(response => response.json())
+      .then(data => {
+        const cartCount = document.querySelector(".cart-count");
+        if (cartCount) {
+          cartCount.textContent = data.count;
+        }
+      });
+  }
+});
+</script>

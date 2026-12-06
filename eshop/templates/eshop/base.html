@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Basket</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  integrity="sha512-zpW3Of2+vFkkP9A1DeU8D3B/jvmMyF6OegflX6hE9IQW3LutxLJIFixqWrJeCHWZXMTyJ4EhPO0KQ3Dh7Vn/eg=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+</head>
+<body>
+  {% block content %}
+  <!-- Floating Cart Button -->
+<a href="{% url 'eshop:view_cart' %}" class="floating-cart">
+  <i class="fa fa-shopping-cart"></i>
+  <span class="cart-count">
+    {% if request.session.cart %}
+      {{ request.session.cart|length }}
+    {% else %}
+      0
+    {% endif %}
+  </span>
+  <a href="{% url 'eshop:orders' %}"><i class="fa fa-box"></i> My Orders</a>
+</a>{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ✅ Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section about">
+            <div class="logo">
+    <a href="{% url 'eshop:index' %}">
+        <img src="{% static 'images/logo-rbg.png' %}" alt="ebasket logo" class="logo-img">
+    </a>
+</div>
+        <p>Your one-stop online  store for fresh fruits, veggies, and more — delivered in minutes!</p>
+      </div>
+
+      <div class="footer-section links">
+        <h4>Quick Links</h4>
+       <ul>
+  <li><a href="{% url 'eshop:home' %}">Home</a></li>
+  <li><a href="{% url 'eshop:about' %}">About Us</a></li>
+  <li><a href="{% url 'eshop:contact' %}">Contact</a></li>
+  <li><a href="{% url 'eshop:privacy' %}">Privacy Policy</a></li>
+</ul>
+      </div>
+
+      <div class="footer-section contact">
+        <h4>Contact</h4>
+        <p><i class="fa fa-map-marker"></i> Chennai, India</p>
+        <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa fa-envelope"></i> support@ebasket.com</p>
+      </div>
+
+      <div class="footer-section social">
+        <h4>Follow Us</h4>
+<div class="social-icons">
+  <a href="#" aria-label="Facebook">
+    <img src="{% static 'images/facebook.png' %}" alt="Facebook" class="social-logo">
+  </a>
+  <a href="#" aria-label="Instagram">
+    <img src="{% static 'images/instagram.png' %}" alt="Instagram" class="social-logo">
+  </a>
+  <a href="#" aria-label="Twitter">
+    <img src="{% static 'images/twitter.png' %}" alt="Twitter" class="social-logo">
+  </a>
+  <a href="#" aria-label="LinkedIn">
+    <img src="{% static 'images/linkedin.png' %}" alt="LinkedIn" class="social-logo">
+  </a>
+</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 eBasket. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+</body>
+</html>

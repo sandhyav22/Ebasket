@@ -1,0 +1,70 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="checkout-page">
+  <h2>Checkout</h2>
+
+  <div class="checkout-container">
+
+    {% if product %}
+    <!-- Single product (Buy Now) -->
+    <div class="checkout-item">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="checkout-img">
+      {% endif %}
+      <div class="details">
+        <h3>{{ product.name }}</h3>
+        <p>Price: ₹{{ product.price }}</p>
+        <p>Quantity: 1</p>
+        <h4>Total: ₹{{ total_price }}</h4>
+      </div>
+    </div>
+
+    {% elif cart %}
+    <!-- Cart Checkout -->
+    {% for item in cart %}
+    <div class="checkout-item">
+      {% if item.product.image %}
+      <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="checkout-img">
+      {% endif %}
+      <div class="details">
+        <h3>{{ item.product.name }}</h3>
+        <p>Price: ₹{{ item.product.price }}</p>
+
+        <!-- Quantity with + / - buttons -->
+        <form method="post" action="{% url 'eshop:update_cart_quantity' item.product.id %}" class="quantity-form">
+          {% csrf_token %}
+          <button type="submit" name="action" value="decrease" class="qty-btn">-</button>
+          <input type="text" name="quantity" value="{{ item.quantity }}" size="2" readonly>
+          <button type="submit" name="action" value="increase" class="qty-btn">+</button>
+        </form>
+
+        <p>Total: ₹{{ item.total_price }}</p>
+      </div>
+    </div>
+    {% endfor %}
+    <div class="checkout-summary">
+      <h3>Grand Total: ₹{{ total_price }}</h3>
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'eshop:confirm_checkout' %}" class="checkout-form">
+      {% csrf_token %}
+      <h3>Shipping Information</h3>
+
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Enter your full name" required>
+
+      <label>Address</label>
+      <textarea name="address" placeholder="Enter delivery address" required></textarea>
+
+      <label>Phone</label>
+      <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+      <button type="submit" class="btn confirm">Confirm & Pay</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

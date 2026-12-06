@@ -1,0 +1,50 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/category.css' %}">
+
+<section class="category-section">
+  <h2 class="category-title">{{ category.name }}</h2>
+
+  {% if products %}
+  <div class="product-list">
+    {% for product in products %}
+      <div class="product-card">
+        <a href="{% url 'eshop:product_detail' product.slug %}" class="product-link">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'images/default-product.jpg' %}" alt="No image">
+          {% endif %}
+          <h3>{{ product.name }}</h3>
+        </a>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <div class="btn-group">
+          <!-- 🛒 Add to Cart -->
+          <form method="post" action="{% url 'eshop:add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn add">🛒 Add</button>
+          </form>
+
+          <!-- ⚡ Buy Now: goes to checkout -->
+         <a href="{% url 'eshop:checkout_single' product.id %}" class="btn buy">⚡ Buy Now</a>
+
+          <!-- 💖 Add to Wishlist -->
+          <form method="post" action="{% url 'eshop:add_to_wishlist' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn wish">💖</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+    <p class="no-products">No products available in this category.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

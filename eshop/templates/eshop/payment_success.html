@@ -1,0 +1,29 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/payment_success.css' %}">
+
+<section class="success-section">
+  <div class="success-box">
+    <img src="{% static 'images/success.gif' %}" alt="Payment Success" class="success-icon">
+
+    <h2>🎉 Payment Successful!</h2>
+    <p>Thank you for your order, <strong>{{ user.username }}</strong>! Your payment was processed successfully.</p>
+
+    <div class="order-info">
+      <h3>🧾 Order Summary</h3>
+      <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+      <p><strong>Payment ID:</strong> {{ order.razorpay_payment_id }}</p>
+      <p><strong>Total Amount:</strong> ₹{{ order.total_amount|floatformat:2 }}</p>
+      <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y h:i A" }}</p>
+    </div>
+
+    <div class="success-actions">
+      <a href="{% url 'eshop:orders' %}" class="btn">📦 View My Orders</a>
+      <a href="{% url 'eshop:index' %}" class="btn home-btn">🏠 Continue Shopping</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

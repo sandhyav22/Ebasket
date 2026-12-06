@@ -1,0 +1,117 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/track.css' %}">
+
+<div class="track-container">
+  <h2>Order Tracking</h2>
+
+  <div class="order-info">
+    <p><strong>Order ID:</strong> #{{ order.id }}</p>
+    <p><strong>Status:</strong> {{ order.status }}</p>
+    <p><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+  </div>
+
+  <div class="progress-bar">
+    {% for step in steps %}
+      <div class="step {% if step.done %}completed{% endif %}">
+        <div class="circle">{{ forloop.counter }}</div>
+        <p>{{ step.name }}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="actions">
+    <a href="{% url 'eshop:orders' %}" class="btn">← Back to Orders</a>
+  </div>
+</div>
+
+<style>
+.track-container {
+  max-width: 700px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.order-info {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin: 40px 0;
+}
+
+.progress-bar::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #e0e0e0;
+  z-index: 0;
+}
+
+.step {
+  text-align: center;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  background: #ccc;
+  border-radius: 50%;
+  margin: 0 auto;
+  color: white;
+  font-weight: bold;
+  line-height: 40px;
+  transition: 0.3s;
+}
+
+.completed .circle {
+  background: #28a745;
+}
+
+.step p {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.actions {
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #28a745;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .progress-bar {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .progress-bar::before {
+    display: none;
+  }
+}
+</style>
+
+{% endblock %}

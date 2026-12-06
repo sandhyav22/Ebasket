@@ -1,0 +1,226 @@
+/* 🌿 Common Page Styling */
+.page-container {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+.page-container h2 {
+  font-size: 28px;
+  color: purple;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.page-container h4 {
+  font-size: 20px;
+  color: #1b4332;
+  margin-top: 20px;
+}
+
+.page-container p {
+  line-height: 1.6;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+/* 🌍 Buttons */
+.page-container .btn {
+  display: inline-block;
+  background: purple;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.page-container .btn:hover {
+  background: rgb(236, 172, 236);
+}
+
+/* 📬 Contact Page Form */
+form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form label {
+  font-weight: 600;
+}
+
+form input,
+form textarea {
+  width: 90%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border 0.2s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: purple;
+  outline: none;
+}
+
+form button {
+  background: purple;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: rgb(240, 159, 240);
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .page-container {
+    margin: 60px 15px;
+    padding: 15px;
+  }
+
+  .page-container h2 {
+    font-size: 24px;
+  }
+
+  form button {
+    font-size: 15px;
+  }
+}
+/* 🌿 HERO SECTION */
+.hero-section {
+  background-image: url('../images/banner.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82%;
+  
+  /* Add background overlay */
+  background: rgba(0, 0, 0, 0.5); /* black with 50% opacity */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff; /* ensures text is visible */
+  padding: 0 20px;
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: #f1f1f1;
+}
+
+.hero-btn {
+  background: purple;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 100px;
+}
+
+.hero-btn:hover {
+  background: #1b4332;
+}
+
+/* 🌿 FEATURES SECTION */
+.features-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 60px 20px;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.feature {
+  flex: 1 1 250px;
+  margin: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 25px;
+  transition: transform 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature img {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+.feature h4 {
+  color: purple;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 60vh;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .features-section {
+    flex-direction: column;
+  }
+
+  .feature {
+    width: 90%;
+    margin: 10px auto;
+  }
+}

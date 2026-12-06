@@ -1,0 +1,98 @@
+{% extends 'eshop/base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+<div class="order-container">
+  <h2>📦 My Orders</h2>
+
+  {% if orders %}
+  <table class="order-table">
+    <tr>
+      <th>Order ID</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+      <td>#{{ order.id }}</td>
+      <td>₹{{ order.total_amount }}</td>
+      <td>
+        <span class="status {{ order.status|lower }}">
+          {{ order.status }}
+        </span>
+      </td>
+      <td>{{ order.created_at|date:"d M Y, H:i" }}</td>
+      <td class="actions">
+        <a href="{% url 'eshop:track_order' order.id %}" class="btn track">🚚 Track</a>
+        <a href="{% url 'eshop:order_detail' order.id %}" class="btn view">🔍 View</a>
+        {% if order.status != 'Cancelled' and order.status != 'Delivered' %}
+        <form method="post" action="{% url 'eshop:cancel_order' order.id %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn cancel">❌ Cancel</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% else %}
+  <p>No orders found.</p>
+  {% endif %}
+</div>
+
+<style>
+.order-container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.order-table th, .order-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.order-table th {
+  background: #f5f5f5;
+  font-weight: bold;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin: 2px;
+  display: inline-block;
+}
+
+.btn.track { background: #007bff; color: #fff; }
+.btn.view { background: #28a745; color: #fff; }
+.btn.cancel { background: #dc3545; color: #fff; border: none; cursor: pointer; }
+
+.status.delivered { color: #28a745; font-weight: bold; }
+.status.pending { color: #ffc107; font-weight: bold; }
+.status.cancelled { color: #dc3545; font-weight: bold; }
+
+@media(max-width: 768px) {
+  .order-table th, .order-table td { font-size: 13px; padding: 8px; }
+  .btn { font-size: 12px; padding: 5px 8px; }
+}
+</style>
+
+{% endblock %}

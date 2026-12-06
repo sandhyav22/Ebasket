@@ -1,0 +1,21 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+<div class="auth-container">
+    <h2>Sign Up</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url 'eshop:login' %}">Login here</a>.</p>
+</div>
+{% endblock %}

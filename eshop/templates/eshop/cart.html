@@ -1,0 +1,82 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+
+
+<h2>🛒 Your Shopping Cart</h2>
+
+{% if cart %}
+<div class="cart-container">
+  {% for item in cart %}
+  <div class="cart-item">
+    <div class="cart-left">
+      {% if item.product.image %}
+        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+      {% endif %}
+    </div>
+
+    <div class="cart-right">
+      <h3>{{ item.product.name }}</h3>
+      <p class="price">₹{{ item.product.price }}</p>
+      <p class="quantity">Quantity: {{ item.quantity }}</p>
+
+      <!-- ✅ Quantity Update Form -->
+      <form method="post" action="{% url 'eshop:update_cart_quantity' item.product.id %}" class="update-form">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+        <button type="submit">Update</button>
+      </form>
+
+      <div class="btn-group">
+        <form method="post" action="{% url 'eshop:remove_from_cart' item.product.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn remove">❌ Remove</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="cart-total">
+    <h3>Total: ₹{{ cart.get_total_price }}</h3>
+  </div>
+
+  <div class="cart-actions">
+    <form method="post" action="{% url 'eshop:clear_cart' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn clear">🗑️ Clear Cart</button>
+    </form>
+
+    <a href="{% url 'eshop:index' %}" class="btn continue">🏠 Continue Shopping</a>
+    <a href="{% url 'eshop:checkout' %}" class="btn checkout">✅ Checkout</a>
+  </div>
+</div>
+
+<!-- ✅ Success Popup Message -->
+{% if messages %}
+  {% for message in messages %}
+    <div class="popup-message {% if message.tags %}{{ message.tags }}{% endif %}">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% else %}
+  <p class="empty-cart">Your cart is empty.</p>
+  <a href="{% url 'eshop:index' %}" class="btn continue">🛍️ Start Shopping</a>
+{% endif %}
+
+<!-- ✅ Small Script to Fade Out Success Message -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const popup = document.querySelector(".popup-message");
+    if (popup) {
+      setTimeout(() => {
+        popup.classList.add("fade-out");
+        setTimeout(() => popup.remove(), 600);
+      }, 2000);
+    }
+  });
+</script>
+
+{% endblock %}

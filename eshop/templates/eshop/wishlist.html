@@ -1,0 +1,21 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+
+<h2>💖 Your Wishlist</h2>
+<div class="product-list">
+  {% for product in products %}
+    <div class="product-card">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      <h3>{{ product.name }}</h3>
+      <p>₹{{ product.price }}</p>
+      <form method="post" action="{% url 'eshop:add_to_cart' product.id %}">
+        {% csrf_token %}
+        <button class="btn add">🛒 Add to Cart</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>Your wishlist is empty.</p>
+  {% endfor %}
+</div>
+{% endblock %}

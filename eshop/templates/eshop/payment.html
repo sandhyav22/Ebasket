@@ -1,0 +1,52 @@
+{% extends "eshop/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/payment.css' %}">
+
+<section class="payment-section">
+  <h2>Payment</h2>
+
+  <div class="payment-container">
+    <p>Total Amount: <strong>₹{{ order.total_amount }}</strong></p>
+
+    <button id="rzp-button1" class="btn pay-btn">Pay with Razorpay</button>
+  </div>
+</section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "name": "ebasket",
+    "description": "Order Payment",
+    "order_id": "{{ razorpay_order_id }}",
+    "handler": function (response) {
+        // Send success to backend
+        fetch("{% url 'eshop:payment_success' %}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": "{{ csrf_token }}"
+          },
+          body: new URLSearchParams({
+            "razorpay_payment_id": response.razorpay_payment_id,
+            "razorpay_order_id": response.razorpay_order_id
+          })
+        }).then(() => window.location.href = "{% url 'eshop:orders' %}");
+    },
+    "theme": {
+        "color": "#2ecc71"
+    }
+  };
+
+  var rzp1 = new Razorpay(options);
+  document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+  }
+</script>
+
+{% endblock %}
