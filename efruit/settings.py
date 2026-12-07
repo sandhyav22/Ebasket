@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-zg(^pok=wq2o%c8o+th@z55g8-y0_h1a1d@oj5dq#_!@=#4ep*
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = [
+    'ebasket-oytc.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 RAZORPAY_KEY_ID = "rzp_test_RVjVMbjY8VJ3jM" 
 RAZORPAY_KEY_SECRET = "qKv4tYBC1RwrmZrwu9nF0LJW"  
 # Application definition
